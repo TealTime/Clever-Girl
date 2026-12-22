@@ -161,7 +161,7 @@ namespace CleverGirl {
                             _ = screenBuffer.Write(cursorString + keyString + partDesc);
 
                             _ = screenBuffer.Goto(28, currentRow);
-                            RenderEvent icon = null;
+                            Visual icon = Visual.Invalid;
                             var name = "";
                             var fade = false;
                             if (allEquippedOrDefault[partIndex] == null) {
@@ -184,7 +184,7 @@ namespace CleverGirl {
                                 fade = !wornElsewhere.Add(allEquipped[partIndex]) ||
                                     (allEquipped[partIndex].HasTag("RenderImplantGreyInEquipment") && allEquipped[partIndex].GetPart<CyberneticsBaseItem>()?.ImplantedOn != null);
                             }
-                            if (icon != null) {
+                            if (icon.Valid) {
                                 if (fade) {
                                     screenBuffer.Write(icon, ColorString: "&K", TileColor: "&K", DetailColor: new char?('K'));
                                 } else {

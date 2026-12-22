@@ -213,8 +213,7 @@ namespace XRL.World.Parts {
                         result.SetVariant(variants[variantIndex]);
                     }
 
-                    var mutationIndex = mutations.AddMutation(result, 1);
-                    DidX("gain", mutations.MutationList[mutationIndex].GetDisplayName(), "!", UsePopup: true, ColorAsGoodFor: ParentObject);
+                    DidX("gain", result.GetDisplayName(), "!", UsePopup: true, ColorAsGoodFor: ParentObject);
                     if (choice == newPartIndex) {
                         _ = mutations.AddChimericBodyPart();
                     }
